@@ -1,0 +1,505 @@
+/* =========================================================
+   FASTFOOD — ТЁПЛАЯ СВЕТЛАЯ ТЕМА ДЛЯ ФАСТФУДА
+   Цвета: кремовый фон, красный кетчуп, жёлтый сыр, зелёный салат
+   ---------------------------------------------------------
+   Блоки:
+   1) Палитра и переменные
+   2) Базовый фон и типографика
+   3) Навбар (верхнее меню)
+   4) Кнопки
+   5) Карточки меню
+   6) Таблица корзины
+   7) Формы и поля ввода
+   8) Алерты (сообщения)
+   9) Footer
+   10) Адаптив и анимации
+   ========================================================= */
+
+
+/* ===============================
+   1) ПАЛИТРА И ПЕРЕМЕННЫЕ
+   =============================== */
+
+:root {
+    --ff-bg: #fff7ed;            /* общий фон: кремовый */
+    --ff-bg-grad1: #ffe4e6;      /* лёгкий розовый оттенок */
+    --ff-bg-grad2: #fef3c7;      /* светло-жёлтый */
+    --ff-surface: #ffffff;       /* фон карточек/блоков */
+    --ff-surface-soft: #fff1e0;  /* мягкий фон для выделенных блоков */
+    --ff-primary: #ea580c;       /* оранжево-красный (главный акцент) */
+    --ff-primary-dark: #c2410c;  /* затемнённый акцент */
+    --ff-accent-yellow: #facc15; /* жёлтый (кнопки, акценты) */
+    --ff-accent-green: #16a34a;  /* зелёный (мелкие акценты) */
+    --ff-price: #dc2626;         /* красный цвет цен */
+    --ff-text-main: #1f2937;     /* основной текст (тёмно-серый) */
+    --ff-text-muted: #6b7280;    /* приглушённый текст */
+    --ff-border: rgba(15, 23, 42, 0.08);
+    --ff-radius-lg: 16px;
+    --ff-radius-xl: 22px;
+    --ff-shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+
+/* ==========================================
+   2) БАЗОВЫЙ ФОН И ТИПОГРАФИКА
+   ========================================== */
+
+/* Перекрываем .bg-light от Bootstrap, чтобы фон был тёплым */
+.bg-light {
+    background:
+        radial-gradient(circle at top left, var(--ff-bg-grad1), transparent 60%),
+        radial-gradient(circle at bottom right, var(--ff-bg-grad2), transparent 55%),
+        var(--ff-bg) !important;
+    color: var(--ff-text-main);
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, var(--ff-bg-grad1), transparent 60%),
+        radial-gradient(circle at bottom right, var(--ff-bg-grad2), transparent 55%),
+        var(--ff-bg);
+    color: var(--ff-text-main);
+}
+
+/* Главный контейнер */
+main.container {
+    max-width: 1120px;
+    margin: 2.5rem auto;
+    animation: ff-fade-up 0.45s ease-out;
+}
+
+/* Заголовки */
+h1, h2, h3, h4 {
+    color: #111827;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+h1.mb-4 {
+    position: relative;
+    padding-bottom: 0.8rem;
+}
+
+h1.mb-4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.1rem;
+    width: 90px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ff-primary), var(--ff-accent-yellow));
+}
+
+
+/* ============================
+   3) НАВБАР (ВЕРХНЕЕ МЕНЮ)
+   ============================ */
+
+.navbar {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25) !important;
+    background: linear-gradient(
+        90deg,
+        rgba(248, 250, 252, 0.92),
+        rgba(255, 237, 213, 0.96)
+    ) !important;
+    box-shadow: 0 8px 20px rgba(248, 113, 113, 0.12);
+}
+
+.navbar .navbar-brand {
+    color: var(--ff-primary-dark) !important;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 800;
+    text-shadow: 0 1px 0 #fff7ed;
+    transition: transform 0.13s ease-out, text-shadow 0.13s ease-out;
+}
+
+.navbar .navbar-brand:hover {
+    transform: translateY(-1px);
+    text-shadow: 0 1px 0 #ffffff, 0 0 14px rgba(248, 113, 113, 0.6);
+}
+
+/* Кнопки в шапке */
+.navbar .btn {
+    border-radius: 999px;
+    font-size: 0.85rem;
+    padding-inline: 1.15rem;
+}
+
+
+/* ============================
+   4) КНОПКИ
+   ============================ */
+
+.btn {
+    font-weight: 600;
+    border-radius: 999px;
+    transition: transform 0.13s ease-out, box-shadow 0.13s ease-out, filter 0.13s ease-out;
+}
+
+/* Основная кнопка (primary, success) — жёлто-оранжевая */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus,
+.btn-success,
+.btn-success:hover,
+.btn-success:active,
+.btn-success:focus {
+    background: linear-gradient(135deg, var(--ff-accent-yellow), #fde68a) !important;
+    border-color: #fbbf24 !important;
+    color: #78350f !important; /* тёмный текст, хорошо читается */
+    box-shadow: 0 10px 24px rgba(250, 204, 21, 0.5);
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: 0 16px 34px rgba(250, 204, 21, 0.65);
+}
+
+.btn-primary:active,
+.btn-success:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 20px rgba(250, 204, 21, 0.5);
+}
+
+/* Контурная для "Меню" (жёлтая) */
+.btn-outline-primary,
+.btn-outline-primary:hover,
+.btn-outline-primary:active,
+.btn-outline-primary:focus {
+    border-radius: 999px;
+    border-color: var(--ff-accent-yellow) !important;
+    color: #92400e !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: rgba(250, 204, 21, 0.16) !important;
+}
+
+/* Контурная "Очистить" (серая) */
+.btn-outline-secondary,
+.btn-outline-secondary:hover,
+.btn-outline-secondary:active,
+.btn-outline-secondary:focus {
+    border-radius: 999px;
+    border-color: rgba(148, 163, 184, 0.8) !important;
+    color: var(--ff-text-main) !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* Контурная "Удалить" (красная) */
+.btn-outline-danger,
+.btn-outline-danger:hover,
+.btn-outline-danger:active,
+.btn-outline-danger:focus {
+    border-radius: 999px;
+    border-color: rgba(220, 38, 38, 0.9) !important;
+    color: #b91c1c !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-danger:hover {
+    background-color: rgba(254, 202, 202, 0.4) !important;
+}
+
+/* Мелкие кнопки */
+.btn-sm {
+    font-size: 0.78rem;
+    padding-inline: 0.8rem;
+}
+
+/* Фокус */
+.btn:focus {
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.55);
+    outline: none;
+}
+
+
+/* ============================
+   5) КАРТОЧКИ МЕНЮ
+   ============================ */
+
+.card {
+    border-radius: var(--ff-radius-lg);
+    border: 1px solid var(--ff-border);
+    background:
+        radial-gradient(circle at top, rgba(254, 249, 195, 0.9), transparent 65%),
+        var(--ff-surface);
+    color: var(--ff-text-main);
+    box-shadow: var(--ff-shadow-soft);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(248, 113, 113, 0.25);
+    border-color: rgba(248, 113, 113, 0.6);
+}
+
+.card-img-top {
+    border-top-left-radius: var(--ff-radius-lg);
+    border-top-right-radius: var(--ff-radius-lg);
+    max-height: 165px;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.card-title {
+    font-size: 1rem;
+    color: #111827;
+}
+
+.card .text-muted {
+    color: var(--ff-text-muted) !important;
+}
+
+/* Цена в карточке */
+.card span.fw-bold {
+    color: var(--ff-price) !important;
+    font-weight: 800;
+}
+
+
+/* ============================
+   6) ТАБЛИЦА КОРЗИНЫ
+   ============================ */
+
+.table {
+    color: var(--ff-text-main);
+    border-color: rgba(148, 163, 184, 0.35);
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.table thead {
+    background: linear-gradient(90deg, #fecaca, #fed7aa);
+}
+
+.table thead th {
+    border-bottom: none;
+    color: #7f1d1d;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+}
+
+.table tbody tr {
+    background: #ffffff;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #fff7ed;
+}
+
+.table tbody td,
+.table tfoot th {
+    border-color: rgba(209, 213, 219, 0.9);
+}
+
+.table tfoot {
+    background: #fffbeb;
+}
+
+/* Цена в таблице справа */
+.table td.text-end {
+    color: var(--ff-price) !important;
+    font-weight: 700;
+}
+
+
+/* ============================
+   7) ФОРМЫ И ПОЛЯ ВВОДА
+   ============================ */
+
+/* Все поля */
+.form-control {
+    background-color: #ffffff !important;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.7) !important;
+    color: var(--ff-text-main) !important;
+    font-size: 0.9rem;
+}
+
+/* Фокус по полю */
+.form-control:focus {
+    border-color: var(--ff-primary) !important;
+    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.45);
+    outline: none;
+}
+
+/* Плейсхолдер */
+.form-control::placeholder {
+    color: var(--ff-text-muted);
+}
+
+/* Числовые поля (количество) */
+input[type="number"].form-control {
+    text-align: center;
+}
+
+/* Карточка формы (оформление заказа) */
+form.card,
+.card.p-3.shadow-sm {
+    border-radius: var(--ff-radius-xl);
+    background:
+        radial-gradient(circle at top, rgba(254, 243, 199, 0.9), transparent 70%),
+        var(--ff-surface-soft);
+}
+
+/* Подписи к полям */
+.form-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ff-text-muted);
+}
+
+/* Список товаров при оформлении заказа */
+.list-group-item {
+    background: #ffffff;
+    border-color: rgba(209, 213, 219, 0.9);
+    color: var(--ff-text-main);
+    font-size: 0.88rem;
+}
+
+/* Итоговая сумма в оформлении */
+.d-flex.fw-bold span:last-child {
+    color: var(--ff-price);
+}
+
+
+/* ============================
+   8) АЛЕРТЫ (FLASH-СООБЩЕНИЯ)
+   ============================ */
+
+.alert {
+    border-radius: 999px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    border-width: 0;
+}
+
+.alert-success {
+    background: linear-gradient(90deg, #dcfce7, #bbf7d0);
+    color: #166534;
+}
+
+.alert-danger {
+    background: linear-gradient(90deg, #fee2e2, #fecaca);
+    color: #b91c1c;
+}
+
+.alert-info {
+    background: linear-gradient(90deg, #e0f2fe, #bfdbfe);
+    color: #1d4ed8;
+}
+
+
+/* ============================
+   9) FOOTER
+   ============================ */
+
+footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.4) !important;
+    background: linear-gradient(
+        180deg,
+        #fed7aa,
+        #fee2e2
+    ) !important;
+    color: var(--ff-text-muted);
+}
+
+footer .container {
+    font-size: 0.8rem;
+}
+
+
+/* ============================
+   10) АДАПТИВ И АНИМАЦИЯ
+   ============================ */
+
+/* Анимация появления контента */
+@keyframes ff-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Планшеты */
+@media (max-width: 992px) {
+    main.container {
+        margin-top: 2rem;
+        padding-inline: 0.75rem;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 768px) {
+    .navbar .btn {
+        font-size: 0.8rem;
+        padding-inline: 0.9rem;
+    }
+
+    h1.mb-4 {
+        font-size: 1.4rem;
+    }
+
+    .card-img-top {
+        max-height: 150px;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-img-top {
+        max-height: 135px;
+    }
+}
+/* ===== ФИКС ФУТЕРА - ВСЕГДА ВНИЗУ ЭКРАНА ===== */
+html, body {
+    height: 100%;
+}
+
+/* Делаем body флекс-колонкой на всю высоту */
+body.bg-light {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Основной контент растягиваем, чтобы он занимал всё лишнее место */
+main.container {
+    flex: 1 0 auto;
+}
+
+/* Футер прижимается вниз за счёт авто-отступа */
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
